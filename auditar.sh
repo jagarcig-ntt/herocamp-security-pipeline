@@ -42,6 +42,14 @@ command -v claude >/dev/null 2>&1 || error "falta Claude Code para la terminal. 
 # Claude Code no abre una sesión dentro de otra: los cuatro agentes fallarían.
 [ -z "${CLAUDECODE:-}" ] || error "este terminal está dentro de una sesión de Claude Code y los agentes no podrían arrancar.
 Lánzalo desde un terminal normal o así: env -u CLAUDECODE bash auditar.sh $ORIGEN${RAMA:+ --rama $RAMA}${FAMILIA:+ --familia $FAMILIA}"
+# Sin --safe-mode y --restricted los agentes cargarían la configuración del repositorio revisado.
+AYUDA="$(claude --help 2>/dev/null)"
+for opcion in --safe-mode --restricted; do
+  case "$AYUDA" in *"$opcion"*) ;; *)
+    error "tu Claude Code ($(claude --version 2>/dev/null | head -n 1 | cut -d' ' -f1)) es demasiado antiguo: no admite $opcion.
+Actualízalo con: claude update" ;;
+  esac
+done
 
 LISTA="${FAMILIA:-1 2 3 4}"
 for n in $LISTA; do

@@ -32,7 +32,7 @@ Se usa desde una **terminal**, la ventana donde se escriben órdenes para el ord
 
 1. **git:** https://git-scm.com
 2. **Node.js:** https://nodejs.org
-3. **Claude Code para la terminal:** https://code.claude.com/docs. En Windows también sirve `winget install Anthropic.ClaudeCode`.
+3. **Claude Code para la terminal:** https://code.claude.com/docs. En Windows también sirve `winget install Anthropic.ClaudeCode`. **Si ya lo tenías, actualízalo con `claude update`:** las versiones antiguas no tienen las opciones que aíslan a los agentes.
 4. **Cierra la terminal, ábrela de nuevo e inicia sesión en Claude:** escribe `claude`, sigue los pasos y sal con `/exit`.
 5. **Copia este repositorio:**
 
@@ -102,6 +102,8 @@ El informe que debería salir se parece a [este ejemplo](ejemplos/security-repor
 | Problema | Qué hacer |
 |---|---|
 | `falta Claude Code` o `falta Node.js` | Instálalo, cierra la terminal y ábrela de nuevo |
+| `tu Claude Code es demasiado antiguo` | Actualízalo con `claude update` y vuelve a lanzarlo |
+| `este terminal está dentro de una sesión de Claude Code` | Lánzalo desde una terminal normal, no desde Claude Code |
 | Los cuatro agentes fallan | Escribe `claude` y comprueba que has iniciado sesión y que no has llegado al límite de uso |
 | Un agente da un error | Se lanza una segunda vez sola. Si vuelve a fallar, esa familia sale como «No revisada» |
 | Un agente se detiene por tiempo | Dale más segundos: `LIMITE=300 bash auditar.sh …` |
