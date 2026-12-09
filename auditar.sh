@@ -39,6 +39,9 @@ case "$RAMA" in -*) error "el nombre de la rama no es válido" ;; esac
 command -v git    >/dev/null 2>&1 || error "falta git. Instálalo desde https://git-scm.com"
 command -v node   >/dev/null 2>&1 || error "falta Node.js. Instálalo desde https://nodejs.org"
 command -v claude >/dev/null 2>&1 || error "falta Claude Code para la terminal. Instrucciones: https://code.claude.com/docs"
+# Claude Code no abre una sesión dentro de otra: los cuatro agentes fallarían.
+[ -z "${CLAUDECODE:-}" ] || error "este terminal está dentro de una sesión de Claude Code y los agentes no podrían arrancar.
+Lánzalo desde un terminal normal o así: env -u CLAUDECODE bash auditar.sh $ORIGEN${RAMA:+ --rama $RAMA}${FAMILIA:+ --familia $FAMILIA}"
 
 LISTA="${FAMILIA:-1 2 3 4}"
 for n in $LISTA; do
